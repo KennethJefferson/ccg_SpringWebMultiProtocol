@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Spring Web Multi-Protocol Demo</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .back-link {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 1rem;
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.2);
+            border-radius: 5px;
+        }
+        .back-link:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        .card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            padding: 3rem;
+        }
+        h1 {
+            color: #2d3748;
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+        }
+        .subtitle {
+            color: #718096;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        h2 {
+            color: #2d3748;
+            margin: 2rem 0 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        h2:first-of-type {
+            border-top: none;
+            padding-top: 0;
+        }
+        p {
+            color: #4a5568;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        .protocol-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .protocol-card {
+            background: #f7fafc;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        .protocol-card h3 {
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+        .protocol-card p {
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+        .protocol-card code {
+            display: block;
+            background: #edf2f7;
+            padding: 0.5rem;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        .tech-badge {
+            background: #667eea;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        ul {
+            color: #4a5568;
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/users" class="back-link">← Back to Directory</a>
+
+        <div class="card">
+            <h1>🚀 Spring Web Multi-Protocol Demo</h1>
+            <p class="subtitle">
+                A comprehensive demonstration of multiple web programming paradigms in Spring Boot
+            </p>
+
+            <div class="tech-list">
+                <span class="tech-badge">Java 24</span>
+                <span class="tech-badge">Spring Boot 3.4</span>
+                <span class="tech-badge">Spring MVC</span>
+                <span class="tech-badge">HATEOAS</span>
+                <span class="tech-badge">GraphQL</span>
+                <span class="tech-badge">gRPC</span>
+                <span class="tech-badge">Thymeleaf</span>
+            </div>
+
+            <h2>📡 Supported Protocols</h2>
+
+            <div class="protocol-grid">
+                <div class="protocol-card">
+                    <h3>REST/JSON API</h3>
+                    <p>Standard HTTP endpoints returning JSON data</p>
+                    <code>GET /api/users</code>
+                </div>
+
+                <div class="protocol-card">
+                    <h3>HATEOAS</h3>
+                    <p>True REST with hypermedia links (HAL format)</p>
+                    <code>GET /api/hateoas/users</code>
+                </div>
+
+                <div class="protocol-card">
+                    <h3>GraphQL</h3>
+                    <p>Query language with selective field fetching</p>
+                    <code>POST /graphql</code>
+                </div>
+
+                <div class="protocol-card">
+                    <h3>gRPC</h3>
+                    <p>High-performance binary protocol on HTTP/2</p>
+                    <code>localhost:9090</code>
+                </div>
+
+                <div class="protocol-card">
+                    <h3>Server-Side HTML</h3>
+                    <p>Thymeleaf templates for traditional web pages</p>
+                    <code>GET /users</code>
+                </div>
+
+                <div class="protocol-card">
+                    <h3>REST Client</h3>
+                    <p>Declarative interface-based HTTP clients</p>
+                    <code>@GetExchange</code>
+                </div>
+            </div>
+
+            <h2>🎯 Key Concepts Demonstrated</h2>
+
+            <ul>
+                <li><strong>REST Client:</strong> Both manual (RestClient) and declarative (interface-based) HTTP clients</li>
+                <li><strong>ParameterizedTypeReference:</strong> Working around Java's type erasure for generic collections</li>
+                <li><strong>Custom Qualifiers:</strong> Type-safe bean disambiguation with meta-annotations</li>
+                <li><strong>HATEOAS:</strong> Hypermedia as the Engine of Application State - true RESTful design</li>
+                <li><strong>GraphQL Batching:</strong> Preventing N+1 queries with @BatchMapping</li>
+                <li><strong>gRPC Streaming:</strong> Server-side streaming for large datasets</li>
+                <li><strong>Virtual Threads:</strong> Project Loom integration for efficient I/O</li>
+            </ul>
+
+            <h2>📚 Learn More</h2>
+
+            <p>This project is based on the Enterprise Java - Spring Boot Fundamentals course,
+               specifically demonstrating web programming paradigms covered in Days 1-2.</p>
+
+            <ul>
+                <li>Spring MVC documentation: <a href="https://spring.io/guides/gs/serving-web-content/">spring.io/guides</a></li>
+                <li>Spring HATEOAS: <a href="https://spring.io/projects/spring-hateoas">spring.io/projects/spring-hateoas</a></li>
+                <li>Spring GraphQL: <a href="https://spring.io/projects/spring-graphql">spring.io/projects/spring-graphql</a></li>
+                <li>Spring gRPC: <a href="https://docs.spring.io/spring-grpc/">docs.spring.io/spring-grpc</a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

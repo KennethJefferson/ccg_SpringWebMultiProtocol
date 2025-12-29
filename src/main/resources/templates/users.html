@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title}">User Directory</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        .info-box {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            color: white;
+        }
+        .info-box h3 {
+            margin-bottom: 0.5rem;
+        }
+        .info-box a {
+            color: #ffd700;
+            text-decoration: none;
+        }
+        .info-box a:hover {
+            text-decoration: underline;
+        }
+        table {
+            width: 100%;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        th, td {
+            padding: 1rem;
+            text-align: left;
+        }
+        th {
+            background: #2d3748;
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+        }
+        tr:nth-child(even) {
+            background: #f7fafc;
+        }
+        tr:hover {
+            background: #edf2f7;
+        }
+        td {
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .user-name {
+            font-weight: 600;
+            color: #2d3748;
+        }
+        .user-email {
+            color: #4a5568;
+        }
+        .user-link {
+            color: #667eea;
+            text-decoration: none;
+        }
+        .user-link:hover {
+            text-decoration: underline;
+        }
+        .address {
+            font-size: 0.9rem;
+            color: #718096;
+        }
+        .nav {
+            text-align: center;
+            margin-top: 2rem;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.2);
+            border-radius: 5px;
+            margin: 0 0.5rem;
+        }
+        .nav a:hover {
+            background: rgba(255,255,255,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 th:text="${title}">User Directory</h1>
+
+        <!-- Info Box showing available endpoints -->
+        <div class="info-box">
+            <h3>📡 Available API Endpoints</h3>
+            <p>
+                <strong>REST/JSON:</strong> <a href="/api/users">/api/users</a> |
+                <strong>HATEOAS:</strong> <a href="/api/hateoas/users">/api/hateoas/users</a> |
+                <strong>GraphQL:</strong> <a href="/graphiql">/graphiql</a>
+            </p>
+        </div>
+
+        <!-- Users Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Address</th>
+                    <th>Website</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Thymeleaf iteration over users collection -->
+                <tr th:each="user : ${users}">
+                    <td th:text="${user.id}">1</td>
+                    <td class="user-name">
+                        <a th:href="@{/users/{id}(id=${user.id})}"
+                           th:text="${user.name}"
+                           class="user-link">
+                            Leanne Graham
+                        </a>
+                    </td>
+                    <td th:text="${user.username}">Bret</td>
+                    <td class="user-email" th:text="${user.email}">user@email.com</td>
+                    <td class="address">
+                        <span th:if="${user.address != null}">
+                            <span th:text="${user.address.street}">Street</span>,
+                            <span th:text="${user.address.city}">City</span>
+                        </span>
+                        <span th:if="${user.address == null}">N/A</span>
+                    </td>
+                    <td>
+                        <a th:if="${user.website != null}"
+                           th:href="'https://' + ${user.website}"
+                           th:text="${user.website}"
+                           target="_blank"
+                           class="user-link">
+                            website.com
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Navigation -->
+        <nav class="nav">
+            <a href="/users/about">About</a>
+            <a href="/api/users">JSON API</a>
+            <a href="/graphiql">GraphQL Explorer</a>
+        </nav>
+    </div>
+</body>
+</html>

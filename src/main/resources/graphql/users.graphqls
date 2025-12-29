@@ -1,0 +1,78 @@
+# GraphQL Schema for Users API
+#
+# GraphQL is schema-first: define types and operations here,
+# then implement resolvers in Java code.
+#
+# Three operation types:
+# - Query: Read operations (like GET)
+# - Mutation: Write operations (like POST/PUT/DELETE)
+# - Subscription: Real-time streaming reads
+
+# User type - main domain entity
+type User {
+    id: Int!
+    name: String!
+    username: String!
+    email: String!
+    phone: String
+    website: String
+    address: Address
+    company: Company
+}
+
+# Address type - nested object
+type Address {
+    street: String
+    suite: String
+    city: String
+    zipcode: String
+    geo: Geo
+}
+
+# Geographic coordinates
+type Geo {
+    lat: String
+    lng: String
+}
+
+# Company information
+type Company {
+    name: String
+    catchPhrase: String
+    bs: String
+}
+
+# Input type for creating users (mutations)
+input CreateUserInput {
+    name: String!
+    username: String!
+    email: String!
+    phone: String
+    website: String
+}
+
+# Query operations - read data
+type Query {
+    # Fetch all users
+    users: [User!]!
+
+    # Fetch a single user by ID
+    user(id: Int!): User
+
+    # Search users by name
+    searchUsers(name: String!): [User!]!
+}
+
+# Mutation operations - write data
+type Mutation {
+    # Create a new user
+    createUser(input: CreateUserInput!): User!
+
+    # Delete a user
+    deleteUser(id: Int!): Boolean!
+}
+
+# Subscription operations - real-time updates (demo placeholder)
+# type Subscription {
+#     userCreated: User!
+# }

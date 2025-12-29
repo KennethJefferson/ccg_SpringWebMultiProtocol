@@ -1,0 +1,113 @@
+// gRPC Protocol Buffer Definition for Users Service
+//
+// Protocol Buffers (protobuf):
+// - Schema-first like GraphQL
+// - Binary serialization (faster than JSON)
+// - Strongly typed with code generation
+// - Used for high-performance microservices
+//
+// Compile this schema with:
+// mvn protobuf:compile protobuf:compile-custom
+// Generated code appears in target/generated-sources/protobuf/
+
+syntax = "proto3";
+
+// Java package for generated code
+option java_package = "com.example.web.grpc";
+
+// Outer class name for all generated types
+option java_outer_classname = "UsersProto";
+
+// Generate separate files for each message/service
+option java_multiple_files = true;
+
+// Import for Empty type (void equivalent)
+import "google/protobuf/empty.proto";
+
+// ==================== MESSAGE TYPES ====================
+
+// User message - main domain entity
+// Field numbers (= 1, = 2, etc.) are required for binary serialization
+// They define the wire format position, never reuse deleted numbers!
+message User {
+    int32 id = 1;
+    string name = 2;
+    string username = 3;
+    string email = 4;
+    string phone = 5;
+    string website = 6;
+    Address address = 7;
+    Company company = 8;
+}
+
+// Address message - nested type
+message Address {
+    string street = 1;
+    string suite = 2;
+    string city = 3;
+    string zipcode = 4;
+    Geo geo = 5;
+}
+
+// Geographic coordinates
+message Geo {
+    string lat = 1;
+    string lng = 2;
+}
+
+// Company information
+message Company {
+    string name = 1;
+    string catch_phrase = 2;
+    string bs = 3;
+}
+
+// Collection of users (gRPC doesn't have array syntax like GraphQL)
+message Users {
+    repeated User users = 1;
+}
+
+// Request message for getting a single user
+message GetUserRequest {
+    int32 id = 1;
+}
+
+// Request message for creating a user
+message CreateUserRequest {
+    string name = 1;
+    string username = 2;
+    string email = 3;
+    string phone = 4;
+    string website = 5;
+}
+
+// Request message for deleting a user
+message DeleteUserRequest {
+    int32 id = 1;
+}
+
+// Response for delete operation
+message DeleteUserResponse {
+    bool success = 1;
+}
+
+// ==================== SERVICE DEFINITION ====================
+
+// UserService - gRPC service with RPC methods
+service UserService {
+    // Unary RPC: Single request, single response
+    rpc GetAllUsers(google.protobuf.Empty) returns (Users);
+
+    // Unary RPC: Get single user by ID
+    rpc GetUser(GetUserRequest) returns (User);
+
+    // Unary RPC: Create a new user
+    rpc CreateUser(CreateUserRequest) returns (User);
+
+    // Unary RPC: Delete a user
+    rpc DeleteUser(DeleteUserRequest) returns (DeleteUserResponse);
+
+    // Server streaming RPC: Single request, stream of responses
+    // Useful for large result sets or real-time updates
+    rpc StreamUsers(google.protobuf.Empty) returns (stream User);
+}
